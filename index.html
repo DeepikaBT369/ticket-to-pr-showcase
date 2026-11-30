@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket-to-PR Pipeline · Deepika B T · Capstone Showcase</title>
+<meta name="description" content="An AI pipeline that turns a bug ticket into a tested, human-approved GitHub pull request. IT Capstone, Clark University, Fall 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14161C;--muted:#4A5063;--line:#E2E5EC;--bg:#F7F8FA;--card:#fff;--accent:#3B4BDB;--accent-soft:#AEB7F5;--dark:#11131A;--dark-ink:#C9CDDA;--warm:#9A4A00;--warm-bg:#FFF6EC}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.2;margin:0}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:8px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 14px}
+a{color:var(--accent)}a:hover{color:#2A37A8}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.03em}
+.kicker{color:var(--accent);text-transform:uppercase;margin-bottom:10px;display:block}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin-bottom:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card p{color:var(--muted);margin:0}
+ul.clean{padding-left:20px;margin:0}ul.clean li{margin-bottom:8px}
+.btn{display:inline-block;padding:14px 22px;border-radius:8px;font-weight:600;text-decoration:none;min-height:44px}
+.btn-primary{background:#8FA0FF;color:var(--dark)}.btn-primary:hover{background:#A9B6FF;color:var(--dark)}
+.btn-ghost{border:1px solid #3A3F52;color:#F6F7F9}.btn-ghost:hover{border-color:#8FA0FF;color:#fff}
+.stat{font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;line-height:1.1;color:var(--ink)}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.placeholder{background:#ECEEF4;border:2px dashed #B7BDCC;border-radius:12px;padding:56px 24px;text-align:center;color:var(--muted)}
+.shot{width:100%;border:1px solid var(--line);border-radius:12px;display:block}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{padding:12px 16px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+thead th{background:#F0F2F7;border-top:0}
+.tablebox{max-width:100%;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.two{display:flex;flex-wrap:wrap;gap:32px}.two>*{flex:1 1 320px;min-width:0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.step{flex:1 1 110px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.step .mono{color:var(--accent)}
+.step p{font-size:14px;color:var(--muted);margin:4px 0 0}
+.step.gate{background:var(--warm-bg);border-color:#F2D3AE}.step.gate .mono{color:var(--warm)}
+.step.human{background:var(--dark);border-color:var(--dark);color:#F6F7F9}.step.human .mono{color:#8FA0FF}.step.human p{color:var(--dark-ink)}
+.arrow{display:flex;align-items:center;color:#8A90A3;font-size:20px}
+.chart{width:100%;height:auto;display:block}.chart text{font-family:Inter,sans-serif;font-size:15px;fill:var(--ink)}
+.chart .muted{fill:var(--muted)}
+.chart rect.bar:hover{opacity:.8}
+.note{font-size:14px;color:var(--muted)}
+.sources li{margin-bottom:10px;padding-left:2.2em;text-indent:-2.2em;list-style:none}
+.sources{padding:0;font-size:15px;overflow-wrap:anywhere}
+nav a{color:var(--dark-ink);text-decoration:none;font-size:15px}nav a:hover{color:#fff}
+@media (max-width:640px){.arrow{display:none}body{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header style="background:var(--dark);color:#F6F7F9">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px">
+    <span class="mono" style="font-size:15px">ticket→pr</span>
+    <nav style="display:flex;flex-wrap:wrap;gap:20px">
+      <a href="#problem">Problem</a><a href="#built">How I built it</a><a href="#demo">Demo</a><a href="#proof">Proof</a><a href="#responsible">Responsible AI</a><a href="#about">About me</a>
+    </nav>
+  </div>
+
+  <!-- 1. TRY IT NOW -->
+  <div class="wrap" style="padding-top:40px;padding-bottom:72px">
+    <div style="background:#1B1E29;border:1px solid #2C3040;border-radius:14px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:56px">
+      <div>
+        <span class="mono" style="color:#8FA0FF">TRY IT NOW</span>
+        <p style="margin:4px 0 0;color:var(--dark-ink)">The app is public, no login needed. It's on a free host, so the first load can take up to a minute.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-primary" href="https://ticket-to-pr-pipeline.onrender.com" target="_blank" rel="noopener">Open the live app →</a>
+        <a class="btn btn-ghost" href="https://github.com/DeepikaBT369/ticket-to-pr-pipeline" target="_blank" rel="noopener">Code on GitHub</a>
+      </div>
+    </div>
+
+    <!-- 2. THE PITCH -->
+    <span class="mono" style="color:#8FA0FF">IT CAPSTONE · MS INFORMATION TECHNOLOGY · CLARK UNIVERSITY · FALL 2026</span>
+    <h1 style="font-size:clamp(38px,6vw,64px);margin:14px 0 20px;max-width:880px">Ticket-to-PR Pipeline</h1>
+    <p style="font-size:21px;color:#E3E6EF;max-width:760px">An AI pipeline that turns a bug ticket into a tested, human-approved GitHub pull request.</p>
+    <div style="max-width:760px;color:var(--dark-ink);margin-top:24px">
+      <p>Every software team has a backlog of small bug tickets. Each one is quick to fix but slow to get to: someone has to read the report, find the right file, write a change, run the tests and open a pull request. Ticket-to-PR automates those steps and stops at the one that matters: a human decision.</p>
+      <p>The app reads a bug ticket (from Jira or a built-in demo set), searches the codebase for the code involved, and asks Claude for candidate fixes. Every candidate is run against the project's real test suite. The best one is re-checked by a deterministic gate (syntax, tests and a static scan), and an engineer reviews a side-by-side diff with the reason it was recommended. Only after the engineer approves does the app open a GitHub pull request.</p>
+      <p>It is built for engineering teams and tech leads who want AI help with routine fixes without giving up review control. In my evaluation the pipeline resolved all 5 seeded bugs at every setting, at an AI cost of under one cent per ticket with a single candidate, and five testers rated its usability at a mean SUS score of 72.</p>
+      <p style="margin:0"><strong style="color:#fff">My role:</strong> sole builder. I scoped the product and built the backend pipeline, the Jira and GitHub integrations, the React front end and the deployment, then ran the evaluation and the user testing.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 3. PROBLEM -->
+<section id="problem" style="border-top:0">
+  <span class="mono kicker">The problem worth solving</span>
+  <h2>Routine fixes cost expensive engineering time</h2>
+  <p class="lead">Small bug tickets pile up because no one has time for them, not because they are hard. The people who feel it are developers, who lose focus to context switching, and engineering managers, who watch the backlog grow.</p>
+  <div class="grid" style="margin-bottom:20px">
+    <div class="card"><div class="stat">50%</div><p>of developers lose more than 10 hours a week to workflow friction, up from about a third the year before (Atlassian, 2025).</p></div>
+    <div class="card"><div class="stat">$63/hr</div><p>median pay for U.S. software developers, QA analysts and testers in 2024 (U.S. Bureau of Labor Statistics [BLS], 2025).</p></div>
+    <div class="card"><div class="stat">≈ $630</div><p>a week: what 10 lost hours cost per developer at that median rate (my calculation: 10 × $63.20).</p></div>
+  </div>
+  <p class="note">The last figure is a rough illustration that combines the two sources above. It is not a measured cost of bug fixing.</p>
+</section>
+
+<!-- 4. WHY NOW -->
+<section id="why-now">
+  <span class="mono kicker">Why now: market and AI landscape</span>
+  <h2>Everyone uses AI to code. Fewer and fewer trust it.</h2>
+  <p class="lead">AI coding tools went mainstream in 2024–2025, and trust fell at the same time. That gap is exactly where a reviewable, test-gated pipeline fits.</p>
+
+  <div class="two" style="margin-bottom:28px">
+    <figure class="card">
+      <h3>Developer use of AI vs. distrust of its accuracy</h3>
+      <svg class="chart" viewBox="0 0 560 210" role="img" aria-label="Bar chart. Developers using or planning to use AI tools: 76% in 2024, 84% in 2025. Developers who distrust AI accuracy: 31% in 2024, 46% in 2025.">
+        <text x="0" y="22" font-weight="600">Use or plan to use AI</text>
+        <text x="0" y="48" class="muted">2024</text><rect class="bar" x="60" y="34" width="304" height="20" rx="4" fill="#AEB7F5"><title>2024: 76% use or plan to use AI</title></rect><text x="372" y="49">76%</text>
+        <text x="0" y="78" class="muted">2025</text><rect class="bar" x="60" y="64" width="336" height="20" rx="4" fill="#3B4BDB"><title>2025: 84% use or plan to use AI</title></rect><text x="404" y="79">84%</text>
+        <text x="0" y="122" font-weight="600">Distrust AI accuracy</text>
+        <text x="0" y="148" class="muted">2024</text><rect class="bar" x="60" y="134" width="124" height="20" rx="4" fill="#AEB7F5"><title>2024: 31% distrust AI accuracy</title></rect><text x="192" y="149">31%</text>
+        <text x="0" y="178" class="muted">2025</text><rect class="bar" x="60" y="164" width="184" height="20" rx="4" fill="#3B4BDB"><title>2025: 46% distrust AI accuracy</title></rect><text x="252" y="179">46%</text>
+        <line x1="60" y1="196" x2="460" y2="196" stroke="#D4D8E2"/><text x="60" y="208" class="muted" font-size="11">0%</text><text x="440" y="208" class="muted" font-size="11">100%</text>
+      </svg>
+      <figcaption>Sources: Stack Overflow (2025); Kerner (2025). Survey of more than 49,000 developers.</figcaption>
+    </figure>
+    <div>
+      <h3>What the data says</h3>
+      <ul class="clean">
+        <li><strong>Adoption is near-universal.</strong> 90% of technology professionals now use AI at work, up 14% from the year before (DORA, 2025).</li>
+        <li><strong>Speed isn't guaranteed.</strong> In a randomized trial, experienced open-source developers were 19% slower with AI tools, even though they believed they were faster (Becker et al., 2025).</li>
+        <li><strong>Unchecked AI code is risky.</strong> AI-generated code had security flaws in 45% of Veracode's test tasks (Veracode, 2025).</li>
+        <li><strong>The market is growing fast.</strong> AI code tools were valued at about $7.9 billion in 2025 and are projected to reach $70.6 billion by 2034 (Fortune Business Insights, 2026).</li>
+        <li><strong>Jobs keep growing too.</strong> Employment of software developers, QA analysts and testers is projected to grow 15% from 2024 to 2034 (BLS, 2025).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Existing solutions and their gaps</h3>
+  <div class="tablebox" style="margin-top:12px">
+    <table>
+      <thead><tr><th>Approach</th><th>What it does</th><th>Gap this project addresses</th></tr></thead>
+      <tbody>
+        <tr><td>IDE assistants (autocomplete, chat)</td><td>Help one developer write code faster.</td><td>A person still has to pick up the ticket, find the code and open the PR.</td></tr>
+        <tr><td>Hosted coding agents (e.g. GitHub Copilot coding agent)</td><td>Take an assigned issue, work on it and open a pull request for review (GitHub, 2025).</td><td>Tied to one vendor's platform, and the PR exists before a human has approved the change.</td></tr>
+        <tr><td>Research agents on SWE-bench</td><td>Benchmark how well models resolve real GitHub issues (Jimenez et al., 2024).</td><td>Built to measure models, not to fit a team's Jira-to-review workflow.</td></tr>
+        <tr><td><strong>Ticket-to-PR (this project)</strong></td><td>Ticket → locate → several fixes → deterministic gate → human approval → PR.</td><td>The approval gate comes first, every candidate is tested, and cost per ticket is shown.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5. HOW I BUILT IT -->
+<section id="built">
+  <span class="mono kicker">How I built it</span>
+  <h2>Five stages, one human decision</h2>
+  <p class="lead">The AI writes the fix. Everything around it is deterministic code, so each stage can be tested and measured on its own.</p>
+
+  <figure style="margin-bottom:12px">
+    <div class="flow" role="img" aria-label="Workflow: Ticket, then Locator, then Fixer, then Gate, then Human approval, then PR Agent">
+      <div class="step"><span class="mono">00 · INPUT</span><h3>Ticket</h3><p>Bug report from Jira (read-only) or the demo set.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step"><span class="mono">01 · LOCATOR</span><h3>Find the code</h3><p>Searches every source file for the ticket's keywords and ranks the matches.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step"><span class="mono">02 · FIXER · AI</span><h3>Write fixes</h3><p>Claude proposes up to 3 different fixes. Each is run against the real tests.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step gate"><span class="mono">03 · GATE</span><h3>Re-check</h3><p>Syntax check, full test run and a static scan on the winning fix.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step human"><span class="mono">04 · HUMAN</span><h3>Approve</h3><p>The reviewer sees the diff and the reason. They can approve, pick another fix or request changes.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step"><span class="mono">05 · PR AGENT</span><h3>Open PR</h3><p>Opens the GitHub pull request, only after approval.</p></div>
+    </div>
+    <figcaption>Figure 1. Pipeline workflow. The server refuses to open a pull request for any fix that hasn't been approved.</figcaption>
+  </figure>
+
+  <!-- SCREENSHOT 1: replace this placeholder with: <img class="shot" src="images/pipeline.png" alt="The pipeline dashboard showing a ticket moving through Locator, Fixer and Gate"> -->
+  <figure style="margin:28px 0">
+    <div class="placeholder">[Screenshot: the pipeline dashboard with a ticket moving through the stages → save as images/pipeline.png]</div>
+    <figcaption>Figure 2. The live app's pipeline view.</figcaption>
+  </figure>
+
+  <div class="two">
+    <div>
+      <h3>Tech stack</h3>
+      <ul class="clean">
+        <li><strong>Front end:</strong> React, TypeScript, Vite and Tailwind CSS, starting from a Figma Make export</li>
+        <li><strong>Back end:</strong> Node.js and Express, with one service serving both the UI and the API</li>
+        <li><strong>AI:</strong> Anthropic Messages API (Claude) in the Fixer stage</li>
+        <li><strong>Testing:</strong> Node's built-in test runner (<code>node --test</code>) on the target repo</li>
+        <li><strong>Integrations:</strong> Jira Cloud REST API (read-only) and GitHub REST API (branches and PRs)</li>
+        <li><strong>Hosting:</strong> Render, which auto-deploys from <code>main</code></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Key decisions and tradeoffs</h3>
+      <ul class="clean">
+        <li><strong>Separate stages instead of one big agent.</strong> Each stage can be debugged and measured on its own. The tradeoff is more code to wire together.</li>
+        <li><strong>A deterministic gate instead of an AI judge.</strong> Tests either pass or fail, and a model can't argue its way through them. The tradeoff is that the gate is only as good as the test suite.</li>
+        <li><strong>Approval before the PR.</strong> I made this change after user testing. No pull request exists until a person says yes.</li>
+        <li><strong>Number of candidates set by data.</strong> One candidate solved every test bug at about 37% of the cost of three (see Proof).</li>
+        <li><strong>A demo that never breaks.</strong> If the API is down, the app falls back to pre-written fixes and says so on screen.</li>
+        <li><strong>One service with an in-memory store.</strong> It is simple to deploy, but run history resets when the server restarts.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. DEMO -->
+<section id="demo">
+  <span class="mono kicker">See it in action</span>
+  <h2>Demo walkthrough (3 minutes)</h2>
+  <p class="lead">A narrated, captioned walkthrough of one ticket going from report to merged pull request.</p>
+  <!-- Replace the placeholder with your YouTube embed, e.g.:
+  <div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Ticket-to-PR demo" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px" allowfullscreen></iframe></div> -->
+  <div class="placeholder">[Demo video: record a 2–4 minute narrated walkthrough, upload to YouTube as unlisted with captions on, and paste the embed here]</div>
+</section>
+
+<!-- 7. PROOF -->
+<section id="proof">
+  <span class="mono kicker">Proof it works</span>
+  <h2>Tested by machines and by people</h2>
+  <p class="lead">I ran two kinds of tests. An ablation run measured whether the pipeline fixes bugs and what it costs. A usability study with five testers measured whether reviewers can trust and use it.</p>
+
+  <div class="two" style="margin-bottom:28px">
+    <figure class="card">
+      <h3>AI cost per ticket by number of candidates</h3>
+      <svg class="chart" viewBox="0 0 560 150" role="img" aria-label="Bar chart. Average AI cost per ticket: 1 candidate $0.0084, 2 candidates $0.0177, 3 candidates $0.0226. All settings resolved 5 of 5 bugs.">
+        <text x="0" y="30">1 fix</text><rect class="bar" x="80" y="15" width="134" height="22" rx="4" fill="#3B4BDB"><title>1 candidate: $0.0084 per ticket, 5/5 resolved</title></rect><text x="222" y="31">$0.0084 · 5/5</text>
+        <text x="0" y="72">2 fixes</text><rect class="bar" x="80" y="57" width="283" height="22" rx="4" fill="#3B4BDB"><title>2 candidates: $0.0177 per ticket, 5/5 resolved</title></rect><text x="371" y="73">$0.0177 · 5/5</text>
+        <text x="0" y="114">3 fixes</text><rect class="bar" x="80" y="99" width="362" height="22" rx="4" fill="#3B4BDB"><title>3 candidates: $0.0226 per ticket, 5/5 resolved</title></rect><text x="450" y="115">$0.0226 · 5/5</text>
+        <line x1="80" y1="134" x2="480" y2="134" stroke="#D4D8E2"/><text x="80" y="147" class="muted" font-size="11">$0</text><text x="456" y="147" class="muted" font-size="11">$0.025</text>
+      </svg>
+      <figcaption>Figure 3. Ablation run, 5 seeded bugs, 1 trial each. Cost is measured from API token counts at $2 input and $10 output per million tokens.</figcaption>
+    </figure>
+    <figure class="card">
+      <h3>Usability score (SUS) by tester</h3>
+      <svg class="chart" viewBox="0 0 560 196" role="img" aria-label="Bar chart of SUS scores for five testers: 82.5, 77.5, 70, 67.5 and 62.5. Mean 72. Benchmark 68.">
+        <text x="0" y="30">P-a</text><rect class="bar" x="60" y="15" width="330" height="22" rx="4" fill="#3B4BDB"><title>82.5</title></rect><text x="398" y="31">82.5</text>
+        <text x="0" y="64">P-b</text><rect class="bar" x="60" y="49" width="310" height="22" rx="4" fill="#3B4BDB"><title>77.5</title></rect><text x="378" y="65">77.5</text>
+        <text x="0" y="98">P-c</text><rect class="bar" x="60" y="83" width="280" height="22" rx="4" fill="#3B4BDB"><title>70</title></rect><text x="348" y="99">70</text>
+        <text x="0" y="132">P-d</text><rect class="bar" x="60" y="117" width="270" height="22" rx="4" fill="#AEB7F5"><title>67.5</title></rect><text x="338" y="133">67.5</text>
+        <text x="0" y="166">P-e</text><rect class="bar" x="60" y="151" width="250" height="22" rx="4" fill="#AEB7F5"><title>62.5</title></rect><text x="318" y="167">62.5</text>
+        <line x1="332" y1="8" x2="332" y2="180" stroke="#9A4A00" stroke-dasharray="4 3"/><text x="340" y="192" class="muted" font-size="12">dashed line = 68 benchmark</text>
+        <line x1="60" y1="180" x2="460" y2="180" stroke="#D4D8E2"/><text x="60" y="192" class="muted" font-size="11">0</text>
+      </svg>
+      <figcaption>Figure 4. Mean SUS 72.0 (n = 5). 3 of 5 testers scored at or above 68, the commonly cited average for the System Usability Scale (Brooke, 1996). Darker bars are at or above the benchmark. Testers are shown in score order, not by ID.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid" style="margin-bottom:28px">
+    <div class="card"><div class="stat">5 / 5</div><p>seeded bugs resolved at 1, 2 and 3 candidates</p></div>
+    <div class="card"><div class="stat">5 / 5</div><p>testers completed find, choose and approve</p></div>
+    <div class="card"><div class="stat">43</div><p>observations, grouped into 5 themes and a 7-item backlog</p></div>
+    <div class="card"><div class="stat">4.0 / 7</div><p>mean ease for "pick a fix", the weakest task, so it got the most changes</p></div>
+  </div>
+
+  <h3>What I changed because of feedback</h3>
+  <div class="tablebox" style="margin-top:12px">
+    <table>
+      <thead><tr><th>What testers found</th><th>What I changed</th></tr></thead>
+      <tbody>
+        <tr><td>A "100% coverage" label made a tester trust a fix. It only meant 3 of 3 tests passed.</td><td>Relabeled the metric as "% of its tests pass" so it says exactly what was measured.</td></tr>
+        <tr><td>An industry reviewer found that the Approval step could be bypassed.</td><td>Moved approval before the PR stage. The server now refuses to open a PR without it.</td></tr>
+        <tr><td>Reviewers couldn't tell why the recommended fix won.</td><td>Added a measured recommendation reason and a line-numbered, side-by-side diff.</td></tr>
+        <tr><td>Reviewers wanted more say than yes or no.</td><td>Reviewers can now pick another candidate, or request changes with feedback (up to 2 revisions).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:12px">Limits: 5 testers recruited from my own network, some sessions self-run, and seeded bugs in a small JavaScript repo. These results show the workflow works. They are not a benchmark score.</p>
+</section>
+
+<!-- 8. RESPONSIBLE AI -->
+<section id="responsible">
+  <span class="mono kicker">Responsible AI</span>
+  <h2>AI where it helps, limits where it matters</h2>
+  <p class="lead">The model writes code. It does not decide what ships. I mapped the design to the OWASP Top 10 for LLM Applications (OWASP Foundation, 2024) and the NIST Generative AI Profile (National Institute of Standards and Technology [NIST], 2024).</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card"><h3>Limited agency</h3><p>The AI is used only in the Fixer. Locating, testing, gating and the PR are ordinary code. A human approval is enforced on the server, which addresses OWASP LLM06, Excessive Agency.</p></div>
+    <div class="card"><h3>Overtrust is a risk too</h3><p>Testing showed reviewers over-trusting a label (automation bias). Metrics now say exactly what was measured. The model must state the tradeoffs and risks of each fix, and it may not claim test results it can't see.</p></div>
+    <div class="card"><h3>Prompt injection</h3><p>Reviewer feedback goes into the prompt inside clear markers, and the model is told to treat it as feedback, not instructions (OWASP LLM01). The model's output is parsed as JSON and tested before anyone sees it.</p></div>
+    <div class="card"><h3>Security</h3><p>API keys live in environment variables and are never committed. Jira access is read-only. Each fix passes a test run and a static scan, because AI code often carries security flaws (Veracode, 2025).</p></div>
+    <div class="card"><h3>Privacy</h3><p>Source code and ticket text are sent to the model API. No customer or personal data is involved. Testers gave consent and are anonymized as P1–P5.</p></div>
+    <div class="card"><h3>Bias and honesty</h3><p>No decisions are made about people. The fairness risks here are about honesty: fallback fixes are labeled on screen, costs are measured rather than estimated, and limitations are stated openly.</p></div>
+  </div>
+</section>
+
+<!-- 9. BUSINESS IMPACT -->
+<section id="impact">
+  <span class="mono kicker">Business impact and what's next</span>
+  <h2>Cents of AI spend per ticket, with a person still in charge</h2>
+  <div class="two" style="margin-top:20px">
+    <div>
+      <h3>Value and cost</h3>
+      <ul class="clean">
+        <li><strong>Value:</strong> routine tickets arrive at review already located, fixed and tested. Engineers spend their time judging fixes, not producing them.</li>
+        <li><strong>Cost:</strong> measured AI spend was $0.0084–$0.0226 per ticket on the test bugs, plus a small hosting fee. A real codebase means larger prompts and higher costs, which the app's cost view would track.</li>
+        <li><strong>Adoption path:</strong> start with one repository and low-risk bug tickets. Track the approval rate and how often reviewers edit fixes, then expand ticket types once trust is earned.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Current limitations</h3>
+      <ul class="clean">
+        <li>Tested on seeded bugs in a small JavaScript repo, with single-file fixes</li>
+        <li>The Locator uses keyword search, not semantic search</li>
+        <li>The static scan checks for debug statements only. It is not a full security scanner</li>
+        <li>Run history is in memory and resets on restart. The free host is slow on first load</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">Roadmap for version 2</h3>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><h3>1 · Smarter Locator</h3><p>Hybrid keyword and embedding search, measured by recall on SWE-bench Lite.</p></div>
+    <div class="card"><h3>2 · Real SAST</h3><p>Add Semgrep to the gate so security rules match industry practice.</p></div>
+    <div class="card"><h3>3 · Persistence</h3><p>A database for run history, ratings and audit logs.</p></div>
+    <div class="card"><h3>4 · Benchmark</h3><p>Run on SWE-bench Lite to compare against published agents.</p></div>
+  </div>
+</section>
+
+<!-- 10. ABOUT ME -->
+<section id="about">
+  <span class="mono kicker">About me and this project</span>
+  <div class="two">
+    <div>
+      <h2>Deepika B T</h2>
+      <p style="color:var(--muted)">MS Information Technology, Clark University, graduating December 2026. Three years as a backend software engineer at QuantumBlack, AI by McKinsey.</p>
+      <p><strong>Target role:</strong> Backend / AI Engineer</p>
+      <h3 style="margin-top:20px">Skills this project shows</h3>
+      <ul class="clean">
+        <li>Backend API design (Node.js, Express)</li>
+        <li>LLM integration, prompt design and structured output parsing</li>
+        <li>Third-party integrations (GitHub, Jira REST APIs)</li>
+        <li>Front end (React, TypeScript, Tailwind)</li>
+        <li>Evaluation design: ablation, cost measurement, SUS and SEQ usability testing</li>
+        <li>Secure, human-in-the-loop AI design</li>
+      </ul>
+      <p style="margin-top:16px"><a href="https://www.linkedin.com/in/YOUR-HANDLE">[LinkedIn]</a> · <a href="https://github.com/DeepikaBT369">GitHub</a> · <a href="#">[Portfolio site]</a></p>
+    </div>
+    <div>
+      <h3>Reflection</h3>
+      <p>The biggest lesson from this project was to measure before deciding. I assumed that generating more candidate fixes would always be better, so I built best-of-N into the Fixer early. The ablation run showed that one candidate resolved all five test bugs at about a third of the cost of three. Now that design choice rests on data instead of my assumption.</p>
+      <p>User testing taught me the second lesson: what I think a screen says is not what a reviewer reads. A label I wrote as "100% coverage" only meant three of three tests passed, and a tester trusted a fix because of it. An industry reviewer also found that the approval step could be bypassed. I could not see either problem as the builder. I relabeled the metric, moved approval before the pull request, and made the server refuse any PR without it.</p>
+      <p>I also learned that responsible AI is mostly careful engineering: keeping secrets out of code, treating reviewer text as data, labeling fallbacks honestly, and giving a person the final say. Finally, I learned to scope. A small demo repository let me finish a working end-to-end system. Next, I want to test it on real open-source issues.</p>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:36px">
+    <div>
+      <h3>Credits</h3>
+      <ul class="clean">
+        <li>Solo project. Instructor: Jas, IT Capstone (MSHT3999), Clark University.</li>
+        <li>Five usability testers (anonymized P1–P5), including an industry reviewer.</li>
+        <li>Open-source software: Express, jsdiff, React, Vite, Tailwind CSS. Initial UI scaffold: Figma Make. Hosting: Render. Fonts: Inter, Space Grotesk and JetBrains Mono (Google Fonts, OFL).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>AI use disclosure</h3>
+      <ul class="clean">
+        <li><strong>Claude (Anthropic), in the product:</strong> the Fixer stage calls the Claude API to propose candidate fixes.</li>
+        <li><strong>Claude (Anthropic), as an assistant:</strong> helped me design the architecture, write and debug backend code as patches I reviewed and applied, organize user-testing data, and draft and edit this page. I checked every number against my own results.</li>
+        <li><strong>Figma Make:</strong> generated the first version of the React front end from my design, which I then adapted.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <span class="mono kicker">Sources</span>
+  <h2>References</h2>
+  <ul class="sources" style="margin-top:16px">
+    <li>Atlassian. (2025). <em>State of developer experience report 2025</em>. https://www.atlassian.com/teams/software-development/state-of-developer-experience-2025</li>
+    <li>Becker, J., Rush, N., Barnes, E., &amp; Rein, D. (2025). <em>Measuring the impact of early-2025 AI on experienced open-source developer productivity</em> (arXiv:2507.09089). arXiv. https://arxiv.org/abs/2507.09089</li>
+    <li>Brooke, J. (1996). SUS: A "quick and dirty" usability scale. In P. W. Jordan, B. Thomas, B. A. Weerdmeester, &amp; I. L. McClelland (Eds.), <em>Usability evaluation in industry</em> (pp. 189–194). Taylor &amp; Francis.</li>
+    <li>DORA. (2025). <em>State of AI-assisted software development 2025</em>. Google Cloud. https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf</li>
+    <li>Fortune Business Insights. (2026). <em>AI code tools market size, share &amp; industry analysis</em> (Report ID FBI111725). https://www.fortunebusinessinsights.com/ai-code-tools-market-111725</li>
+    <li>GitHub. (2025, September 25). <em>Copilot coding agent is now generally available</em>. GitHub Changelog. https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/</li>
+    <li>Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., &amp; Narasimhan, K. (2024). SWE-bench: Can language models resolve real-world GitHub issues? In <em>Proceedings of the Twelfth International Conference on Learning Representations (ICLR 2024)</em>. https://arxiv.org/abs/2310.06770</li>
+    <li>Kerner, S. M. (2025, July 29). Stack Overflow data reveals the hidden productivity tax of "almost right" AI code. <em>VentureBeat</em>. https://venturebeat.com/ai/stack-overflow-data-reveals-the-hidden-productivity-tax-of-almost-right-ai-code</li>
+    <li>National Institute of Standards and Technology. (2024). <em>Artificial intelligence risk management framework: Generative artificial intelligence profile</em> (NIST AI 600-1). U.S. Department of Commerce. https://doi.org/10.6028/NIST.AI.600-1</li>
+    <li>OWASP Foundation. (2024). <em>OWASP top 10 for LLM applications 2025</em>. https://genai.owasp.org/llm-top-10/</li>
+    <li>Stack Overflow. (2025, July 29). <em>Stack Overflow's 2025 Developer Survey reveals trust in AI at an all time low</em> [Press release]. https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/</li>
+    <li>U.S. Bureau of Labor Statistics. (2025). Software developers, quality assurance analysts, and testers. In <em>Occupational outlook handbook</em>. U.S. Department of Labor. https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm</li>
+    <li>Veracode. (2025). <em>2025 GenAI code security report</em>. https://www.veracode.com/resources/2025-genai-code-security-report/</li>
+  </ul>
+</section>
+
+</main>
+
+<footer style="background:var(--dark);color:var(--dark-ink);margin-top:40px">
+  <div class="wrap" style="padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between">
+    <span>Deepika B T · IT Capstone · Clark University · Fall 2026</span>
+    <span><a href="https://ticket-to-pr-pipeline.onrender.com" style="color:#fff">Live app</a> · <a href="https://github.com/DeepikaBT369/ticket-to-pr-pipeline" style="color:#fff">Code</a></span>
+  </div>
+</footer>
+</body>
+</html>
