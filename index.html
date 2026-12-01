@@ -339,9 +339,9 @@ nav a{color:var(--dark-ink);text-decoration:none;font-size:15px}nav a:hover{colo
     </div>
     <div>
       <h3>Reflection</h3>
-      <p>The biggest lesson from this project was to measure before deciding. I assumed that generating more candidate fixes would always be better, so I built best-of-N into the Fixer early. The ablation run showed that one candidate resolved all five test bugs at about a third of the cost of three. Now that design choice rests on data instead of my assumption.</p>
-      <p>User testing taught me the second lesson: what I think a screen says is not what a reviewer reads. A label I wrote as "100% coverage" only meant three of three tests passed, and a tester trusted a fix because of it. An industry reviewer also found that the approval step could be bypassed. I could not see either problem as the builder. I relabeled the metric, moved approval before the pull request, and made the server refuse any PR without it.</p>
-      <p>I also learned that responsible AI is mostly careful engineering: keeping secrets out of code, treating reviewer text as data, labeling fallbacks honestly, and giving a person the final say. Finally, I learned to scope. A small demo repository let me finish a working end-to-end system. Next, I want to test it on real open-source issues.</p>
+      <p>The biggest lesson from this project was to measure before deciding. Expired API and GitHub keys, a server that sleeps, state lost on restart, and git push authentication errors taught me more about operating a system than building it did. I learned to test the whole flow before every demo, not just the part I had just changed.</p>
+      <p>I also learned that responsible AI is mostly careful engineering: keeping secrets out of code, treating reviewer text as data, labeling fallbacks honestly, and giving a person the final say. User testing showed me why that last part matters, because one misleading label was enough to make a tester trust a fix.</p>
+      <p>Finally, I learned to scope. A small demo repository let me finish a working end-to-end system, but developers told me it was too small to be convincing. Next time I would start with a bigger practice repo and harder bugs, and add a database early so runs and ratings survive restarts. After that, I want to test the pipeline on real open-source issues.</p>
     </div>
   </div>
 
