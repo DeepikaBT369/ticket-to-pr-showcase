@@ -174,8 +174,9 @@ nav a{color:var(--dark-ink);text-decoration:none;font-size:15px}nav a:hover{colo
       <div class="step"><span class="mono">05 · PR AGENT</span><h3>Open PR</h3><p>Opens the GitHub pull request, only after approval.</p></div>
     </div>
     <figcaption>Figure 1. Pipeline workflow. The server refuses to open a pull request for any fix that hasn't been approved.</figcaption>
-  </figure>
-
+    </figure>
+    <figure style="margin:28px 0"><img class="shot" src="architecture.png" alt="System architecture: React dashboard and Jira feed an Express server that runs Locator, Fixer, Gate, human Approval, PR Agent and Cost, calling the Claude API, a test runner and the GitHub API"><figcaption>Figure 1b. System architecture.</figcaption></figure>
+    
   <!-- SCREENSHOT 1: replace this placeholder with: <img class="shot" src="images/pipeline.png" alt="The pipeline dashboard showing a ticket moving through Locator, Fixer and Gate"> -->
   <figure style="margin:28px 0">
     <img class="shot" src="Pipeline.png" alt="The pipeline view showing the six stages and the Locator searching the codebase for a ticket">
