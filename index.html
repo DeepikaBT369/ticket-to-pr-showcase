@@ -172,14 +172,14 @@ nav a{color:var(--dark-ink);text-decoration:none;font-size:15px}nav a:hover{colo
       <div class="arrow" aria-hidden="true">→</div>
       <div class="step"><span class="mono">05 · PR AGENT</span><h3>Open PR</h3><p>Opens the GitHub pull request, only after approval.</p></div>
     </div>
-    <figcaption>Figure 1. Pipeline workflow. The server refuses to open a pull request for any fix that hasn't been approved.</figcaption>
+    <figcaption>Figure 2. Pipeline workflow. The server refuses to open a pull request for any fix that hasn't been approved.</figcaption>
     </figure>
-    <figure style="margin:28px 0"><img class="shot" src="architecture.png" alt="System architecture: React dashboard and Jira feed an Express server that runs Locator, Fixer, Gate, human Approval, PR Agent and Cost, calling the Claude API, a test runner and the GitHub API"><figcaption>Figure 1b. System architecture.</figcaption></figure>
+    <figure style="margin:28px 0"><img class="shot" src="architecture.png" alt="System architecture: React dashboard and Jira feed an Express server that runs Locator, Fixer, Gate, human Approval, PR Agent and Cost, calling the Claude API, a test runner and the GitHub API"><figcaption>Figure 3. System architecture.</figcaption></figure>
     
   <!-- SCREENSHOT 1: replace this placeholder with: <img class="shot" src="images/pipeline.png" alt="The pipeline dashboard showing a ticket moving through Locator, Fixer and Gate"> -->
   <figure style="margin:28px 0">
     <img class="shot" src="Pipeline.png" alt="The pipeline view showing the six stages and the Locator searching the codebase for a ticket">
-    <figcaption>Figure 2. The live app's pipeline view.</figcaption>
+    <figcaption>Figure 4. The live app's pipeline view.</figcaption>
   </figure>
 
   <div class="two">
@@ -232,7 +232,7 @@ nav a{color:var(--dark-ink);text-decoration:none;font-size:15px}nav a:hover{colo
         <text x="0" y="114">3 fixes</text><rect class="bar" x="80" y="99" width="362" height="22" rx="4" fill="#3B4BDB"><title>3 candidates: $0.0226 per ticket, 5/5 resolved</title></rect><text x="450" y="115">$0.0226 · 5/5</text>
         <line x1="80" y1="134" x2="480" y2="134" stroke="#D4D8E2"/><text x="80" y="147" class="muted" font-size="11">$0</text><text x="456" y="147" class="muted" font-size="11">$0.025</text>
       </svg>
-      <figcaption>Figure 3. Ablation run, 5 seeded bugs, 1 trial each. Cost is measured from API token counts at $2 input and $10 output per million tokens.</figcaption>
+      <figcaption>Figure 5. Ablation run, 5 seeded bugs, 1 trial each. Cost is measured from API token counts at $2 input and $10 output per million tokens.</figcaption>
     </figure>
     <figure class="card">
       <h3>Usability score (SUS) by tester</h3>
@@ -245,7 +245,7 @@ nav a{color:var(--dark-ink);text-decoration:none;font-size:15px}nav a:hover{colo
         <line x1="332" y1="8" x2="332" y2="180" stroke="#9A4A00" stroke-dasharray="4 3"/><text x="340" y="192" class="muted" font-size="12">dashed line = 68 benchmark</text>
         <line x1="60" y1="180" x2="460" y2="180" stroke="#D4D8E2"/><text x="60" y="192" class="muted" font-size="11">0</text>
       </svg>
-      <figcaption>Figure 4. Mean SUS 72.0 (n = 5). 3 of 5 testers scored at or above 68, the commonly cited average for the System Usability Scale (Brooke, 1996). Darker bars are at or above the benchmark. Testers are shown in score order, not by ID.</figcaption>
+      <figcaption>Figure 6. Mean SUS 72.0 (n = 5). 3 of 5 testers scored at or above 68, the commonly cited average for the System Usability Scale (Brooke, 1996). Darker bars are at or above the benchmark. Testers are shown in score order, not by ID.</figcaption>
     </figure>
   </div>
 
@@ -256,7 +256,7 @@ nav a{color:var(--dark-ink);text-decoration:none;font-size:15px}nav a:hover{colo
     <div class="card"><div class="stat">4.0 / 7</div><p>mean ease for "pick a fix", the weakest task, so it got the most changes</p></div>
   </div>
 
-  <figure style="margin-bottom:28px"><img class="shot" src="review.png" alt="The approval screen showing the AI's root-cause explanation, before and after test results, trade-offs, risks and the three candidate fixes"><figcaption>Figure 5. The review screen: what the reviewer sees before approving a fix.</figcaption></figure>
+  <figure style="margin-bottom:28px"><img class="shot" src="review.png" alt="The approval screen showing the AI's root-cause explanation, before and after test results, trade-offs, risks and the three candidate fixes"><figcaption>Figure 7. The review screen: what the reviewer sees before approving a fix.</figcaption></figure>
   <div class="tablebox" style="margin-top:12px">
     <table>
       <thead><tr><th>What testers found</th><th>What I changed</th></tr></thead>
